@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prema C — Civil Engineering Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16283D;
+    --blue:#2F6690;
+    --concrete:#EDEAE3;
+    --paper:#FAF9F6;
+    --steel:#6B7686;
+    --orange:#E8571F;
+    --line:rgba(22,40,61,0.28);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--concrete);
+    color:var(--navy);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  .sheet{
+    max-width:1040px;
+    margin:28px auto;
+    background:var(--paper);
+    border:2px solid var(--navy);
+    position:relative;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute;
+    top:8px; left:8px; right:8px; bottom:8px;
+    border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blue);
+  }
+
+  /* ---------- Dimension-line divider (signature element) ---------- */
+  .dim{
+    display:flex; align-items:center; gap:14px;
+    margin:0 40px;
+    padding-top:56px;
+  }
+  .dim .tick{width:1px; height:12px; background:var(--navy);}
+  .dim .rule{flex:1; height:1px; background:var(--navy); position:relative;}
+  .dim .rule::before, .dim .rule::after{
+    content:""; position:absolute; top:-4px; width:1px; height:9px; background:var(--navy);
+  }
+  .dim .rule::before{left:0;} .dim .rule::after{right:0;}
+  .dim .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--navy); white-space:nowrap;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    padding:44px 40px 0;
+  }
+  .sheet-meta{
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; color:var(--steel); letter-spacing:0.06em;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(40px,7vw,68px);
+    letter-spacing:-0.01em;
+    margin-top:26px;
+    line-height:1;
+  }
+  .tagline{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:19px;
+    color:var(--blue);
+    margin-top:12px;
+    font-weight:500;
+  }
+  nav{
+    display:flex; gap:26px; flex-wrap:wrap;
+    margin-top:30px; padding-bottom:30px;
+  }
+  nav a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--navy); text-decoration:none;
+    padding-bottom:4px; border-bottom:1px solid transparent;
+    transition:border-color .2s, color .2s;
+  }
+  nav a:hover, nav a:focus-visible{ border-color:var(--orange); color:var(--orange); }
+
+  section{ padding:0 40px 56px; }
+  h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:28px; font-weight:600;
+    margin-top:22px;
+  }
+  .lede{ max-width:640px; color:var(--navy); }
+  .lede.muted{ color:var(--steel); }
+
+  /* ---------- About ---------- */
+  #about p{ margin-top:16px; max-width:660px; font-size:16px; }
+
+  /* ---------- Skills ---------- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    margin-top:26px;
+    border:1px solid var(--line);
+  }
+  .skill-card{ background:var(--paper); padding:24px 22px; }
+  .skill-card h3{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--blue); margin-bottom:14px;
+  }
+  .skill-card ul{ list-style:none; }
+  .skill-card li{
+    font-size:15px; padding:7px 0;
+    border-top:1px dashed var(--line);
+  }
+  .skill-card li:first-child{ border-top:none; }
+
+  /* ---------- Achievements ---------- */
+  .cert-list{ margin-top:26px; display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .cert{
+    background:var(--paper);
+    display:grid;
+    grid-template-columns:64px 1fr auto;
+    gap:18px;
+    align-items:start;
+    padding:20px 22px;
+  }
+  .seal{
+    width:44px; height:44px; border-radius:50%;
+    border:2px solid var(--orange);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; font-weight:600; color:var(--orange);
+  }
+  .cert h3{ font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600; }
+  .cert p{ color:var(--steel); font-size:14px; margin-top:4px; }
+  .cert .date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; color:var(--steel); white-space:nowrap; padding-top:2px;
+  }
+
+  /* ---------- Projects (empty state) ---------- */
+  .blank-sheet{
+    margin-top:26px;
+    border:1.5px dashed var(--line);
+    padding:44px 30px;
+    text-align:center;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(47,102,144,0.06) 28px),
+      repeating-linear-gradient(90deg, transparent, transparent 27px, rgba(47,102,144,0.06) 28px);
+  }
+  .blank-sheet .eyebrow{ display:block; margin-bottom:10px; }
+  .blank-sheet p{ color:var(--steel); max-width:460px; margin:0 auto; font-size:14.5px; }
+
+  /* ---------- Title block / contact footer (signature element) ---------- */
+  footer{
+    border-top:2px solid var(--navy);
+    padding:0;
+  }
+  .titleblock{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+  }
+  .tb-cell{
+    padding:20px 22px;
+    border-left:1px solid var(--line);
+  }
+  .tb-cell:first-child{ border-left:none; }
+  .tb-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--steel); margin-bottom:6px;
+  }
+  .tb-value{ font-size:15px; font-weight:500; word-break:break-word; }
+  .tb-value a{ color:var(--navy); }
+
+  @media (max-width:720px){
+    .skill-grid{ grid-template-columns:1fr; }
+    .titleblock{ grid-template-columns:1fr 1fr; }
+    .cert{ grid-template-columns:44px 1fr; }
+    .cert .date{ grid-column:2; padding-top:0; }
+    header, section{ padding-left:22px; padding-right:22px; }
+    .dim{ margin:0 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+
+  <header>
+    <div class="sheet-meta">
+      <span>PROJECT: CAREER PORTFOLIO</span>
+      <span>SHEET 01 / 01 &nbsp;·&nbsp; REV 2026</span>
+    </div>
+    <h1>Prema&nbsp;C.</h1>
+    <p class="tagline">Civil Engineering Student — Construction &amp; Design</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="dim"><div class="tick"></div><div class="rule"></div><span class="label">About</span><div class="rule"></div><div class="tick"></div></div>
+  <section id="about">
+    <span class="eyebrow">01 — Who I Am</span>
+    <h2>Building a foundation, one course at a time.</h2>
+    <p>I'm a Civil Engineering student with a strong interest in construction and design. I'm eager to learn new skills, gain hands-on experience, and grow into an engineer who contributes real value to a project from the ground up. Hardworking and detail-oriented, I'm currently looking for opportunities to start applying what I've studied.</p>
+  </section>
+
+  <div class="dim"><div class="tick"></div><div class="rule"></div><span class="label">Skills</span><div class="rule"></div><div class="tick"></div></div>
+  <section id="skills">
+    <span class="eyebrow">02 — What I Work With</span>
+    <h2>Skills &amp; Tools</h2>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Technical Skills</h3>
+        <ul>
+          <li>C Programming</li>
+          <li>Python</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Tools &amp; Platforms</h3>
+        <ul>
+          <li>Canva</li>
+        </ul>
+      </div>
+      <div class="skill-card">
+        <h3>Soft Skills</h3>
+        <ul>
+          <li>Problem Solving</li>
+          <li>Teamwork</li>
+          <li>Communication</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="dim"><div class="tick"></div><div class="rule"></div><span class="label">Achievements</span><div class="rule"></div><div class="tick"></div></div>
+  <section id="achievements">
+    <span class="eyebrow">03 — Certifications &amp; Events</span>
+    <h2>Achievements &amp; Certifications</h2>
+    <div class="cert-list">
+      <div class="cert">
+        <div class="seal">WON</div>
+        <div>
+          <h3>CIVICTURE 2K26 — Technical Symposium</h3>
+          <p>Secured a win at a state-level technical event organized by the Department of Civil Engineering, Sethu Institute of Technology, Virudhunagar.</p>
+        </div>
+        <span class="date">MAR 2026</span>
+      </div>
+      <div class="cert">
+        <div class="seal">CERT</div>
+        <div>
+          <h3>Introduction to Civil Engineering Profession</h3>
+          <p>8-week NPTEL course from IIT Madras (funded by the Ministry of Education, Govt. of India) — 3 credits recommended.</p>
+        </div>
+        <span class="date">JAN–MAR 2026</span>
+      </div>
+      <div class="cert">
+        <div class="seal">PART</div>
+        <div>
+          <h3>World Environment Day Awareness Quiz &amp; Pledge</h3>
+          <p>Participated in an awareness event organized by the Department of Civil Engineering, Coimbatore Institute of Engineering and Technology.</p>
+        </div>
+        <span class="date">JUN 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="dim"><div class="tick"></div><div class="rule"></div><span class="label">Projects</span><div class="rule"></div><div class="tick"></div></div>
+  <section id="projects">
+    <span class="eyebrow">04 — In Progress</span>
+    <h2>Projects</h2>
+    <div class="blank-sheet">
+      <span class="eyebrow">Drafting Table — Empty</span>
+      <p>This section is ready for your project work — design drawings, site studies, structural models, or coursework you've built. Add each one with a short description, the tools you used, and a link, and it'll slot right in above.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="titleblock">
+      <div class="tb-cell">
+        <div class="tb-label">Name</div>
+        <div class="tb-value">Prema C.</div>
+      </div>
+      <div class="tb-cell">
+        <div class="tb-label">Phone</div>
+        <div class="tb-value">9751138586</div>
+      </div>
+      <div class="tb-cell">
+        <div class="tb-label">Email</div>
+        <div class="tb-value"><a href="mailto:premaprema62691@gmail.com">premaprema62691@gmail.com</a></div>
+      </div>
+      <div class="tb-cell">
+        <div class="tb-label">Institution</div>
+        <div class="tb-value">NPR College of Engineering &amp; Technology</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
